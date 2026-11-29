@@ -56,9 +56,20 @@ def add_outage(m, ops, cost, p: Params, alpha, k):
 
     a = np.ones(H)                          # alpha_{y,t}: 1 except during the disruption
     a[hours] = alpha
+
     for y, o in ops.items():
-        o["imp"].UB = a * p.G_imp_max * p.dt               # modified (12)
-        o["exp"].UB = a * p.G_exp_max * p.dt               # modified (13)
-        o["u"].UB = (1 - a) * o["L"]                       # u_{y,t} <= (1 - alpha_{y,t}) L_{y,t}
-        o["u"].Obj = p.M * p.W(y) * m._scale               # adds C_unmet to the objective
+        o["imp"].UB = a * p.G_imp_max * p.dt
+        o["exp"].UB = a * p.G_exp_max * p.dt
+
+        # Unmet demand is permitted only during grid disruptions.
+        o["u"].UB = np.where(a < 1, (1 + p.phi) * o["L"], 0.0)
+
+        # Unmet demand cannot exceed actual demand after shifting.
+        m.addConstr(
+            o["u"] <= o["L"] + o["f"],
+            name=f"unmet_limit_{y}"
+        )
+
+        o["u"].Obj = p.M * p.W(y) * m._scale
+
     cost["C_unmet"] = sum(p.M * p.W(y) * m._scale * o["u"].sum() for y, o in ops.items())
