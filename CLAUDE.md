@@ -5,7 +5,7 @@ and schedules hourly grid imports and exports, battery use and demand shifting o
 Solved in Python with Gurobi.
 
 ## Source of truth: read these before changing code
-- `docs/formulation.md`: sets, variables, objective, constraints (1)–(16), parameter values.
+- `docs/formulation.md`: sets, variables, objective, constraints (1)–(15), parameter values.
   **The code implements this document, nothing more.**
 - `docs/requirements.md`: what the course asks for. Use it to judge whether something is in scope.
 - The PDFs in `docs/course/` and `docs/team/` are the originals. Use the `.md` versions,
@@ -47,6 +47,7 @@ Solved in Python with Gurobi.
   alternative objectives, baseline), one function each
 - `analysis/run_cases.ipynb`: runs every case (baseline, sensitivity, stress, objectives) and builds report tables/figures
 - `model/results/`: solver output (git-ignored)
+- `docs/ai_usage.md`: AI usage statement for the report
 - See `model/CLAUDE.md` for the code rules of this layout.
 
 ## Running and checking
