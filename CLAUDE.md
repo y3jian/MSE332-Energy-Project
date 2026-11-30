@@ -12,7 +12,7 @@ Solved in Python with Gurobi.
   because PDFs can't be read in this environment.
 
 ## Rules
-1. **Stay in scope.** Only build what `docs/formulation.md` or a `docs/requirements.md` item needs.
+1. **Stay in scope.** Only build what `docs/formulation.md` item needs.
    No extra features, options, abstractions, logging, config systems or "nice to have" checks.
    If something seems missing, ask; don't invent it.
 2. **Gurobi is the modelling tool.** The bulk of the code is building and solving the model with

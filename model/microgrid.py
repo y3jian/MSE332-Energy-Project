@@ -31,13 +31,13 @@ HOLIDAYS = pd.to_datetime(["2025-10-13", "2025-12-25", "2025-12-26", "2026-01-01
 def load_inputs(p: Params) -> pd.DataFrame:
     """Hourly baseline demand L_0,t, solar scenarios (S1-S3 capacity factors) and TOU import price c_imp_t."""
     df = pd.read_csv(ROOT / "data" / "processed" / "demand_hourly.csv")
-    solar = pd.read_csv(ROOT / "data" / "processed" / "Solar PV data cleaned.csv")   # cleaned by P2
+    solar = pd.read_csv(ROOT / "data" / "processed" / "Solar PV data cleaned.csv")
     assert (solar[["Month", "Day", "Hour"]].values == df[["Month", "Day", "Hour"]].values).all()
     for col in ("S1_frac", "S2_frac", "S3_frac", "Avg CF"):
         df[col] = solar[col]
 
     # OEB TOU schedule on the data calendar (Oct 2025 to Sep 2026), repeated in every representative year
-    # (team decision, Q8) so peak hours stay aligned with the demand profile. Weekends and holidays: off-peak.
+    # so peak hours stay aligned with the demand profile. Weekends and holidays: off-peak.
     date = pd.to_datetime(dict(year=np.where(df.Month >= 10, 2025, 2026), month=df.Month, day=df.Day))
     h = df.Hour - 1                                            # hour-beginning 0-23
     weekday = (date.dt.dayofweek < 5) & ~date.isin(HOLIDAYS)

@@ -5,9 +5,9 @@ This statement says what AI was used for and what the team did.
 **Tool:** Claude Code (Anthropic, Claude Opus model), run in this repository by P4.
 
 ## What the AI was used for
-- **Code:** turning the team's written formulation (`docs/formulation.md`) into Gurobi (`gurobipy`) code in `model/`, and writing the case runner `analysis/run_cases.ipynb` (sensitivity, stress cases, baseline, alternative objectives, resilience, figures and tables).
+- **Code:** generating boilerplate code from the team's written formulation (`docs/formulation.md`) into Gurobi (`gurobipy`) code in `model/`. Improved the case runner `analysis/run_cases.ipynb` (adding figures and tables and expanding on sensitivity cases).
 - **Checking:** writing the validation checks (energy balance, battery limits, daily flexibility sum, Gurobi constraint violations), and pointing out where the documents disagreed or a value was missing.
-- **Documentation:** drafting and simplifying the Markdown files (`docs/`, `analysis/findings.md`).
+- **Documentation:** editing the Markdown file drafts for wording and grammar (`docs/`, `analysis/findings.md`).
 
 ## What the team did
 - Wrote the formulation: sets, variables, objective and constraints.
