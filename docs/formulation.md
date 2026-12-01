@@ -211,6 +211,7 @@ $$
   flexibility ($\varphi = 0$), compared on lifecycle cost, design, model size and solve time.
 
 ## Sensitivity analysis and stress cases (team spec, code: `analysis/run_cases.ipynb`)
+Stress cases are labelled A–F so they aren't confused with the solar scenarios S1–S3.
 Lifecycle cost objective and all base constraints. Every run starts from the base parameters.
 - Sensitivity 1, battery capital cost: $c^{B}_{2028}$, $c^{B}_{2040}$ and $c^{rep}_{2043}$ × {0.50, 0.75, 1.00, 1.25, 1.50} ($F^{B}$ and $m^{B}$ unchanged;
   $C^{RV}$ uses the scaled costs). If no battery is built, find the break-even multiplier by bisection (repeatedly halving the interval).
@@ -218,9 +219,9 @@ Lifecycle cost objective and all base constraints. Every run starts from the bas
   $c^{imp}_t < c^{exp}$ (× 0.5, off-peak hours), the export credit is capped at $c^{imp}_t$, so reselling earns nothing.
 - Sensitivity 3, PV capital cost: $c^{PV}_{2028}$ and $c^{PV}_{2040}$ × {0.50, 0.75, 1.00, 1.25, 1.50} ($F^{PV}$ and $m^{PV}$ unchanged;
   $C^{RV}$ uses the scaled costs).
-- S1 low solar: lowest-generation scenario (S1, 1,544 kWh/kW per year) in every representative year.
-- S2 high growth: $g = 0.04$. S3 discount rate: $r = 0.03$ and $0.07$. S4 no export credit: $c^{exp} = 0$.
-- S5: low solar + battery cost × 1.5 + import price × 0.75. S6: low solar + $g = 0.04$ + import price × 1.5.
+- A low solar: lowest-generation scenario (S1, 1,544 kWh/kW per year) in every representative year.
+- B high growth: $g = 0.04$. C discount rate: $r = 0.03$ and $0.07$. D no export credit: $c^{exp} = 0$.
+- E: low solar + battery cost × 1.5 + import price × 0.75. F: low solar + $g = 0.04$ + import price × 1.5.
 - Runs with no feasible solution are solved again with $u_{y,t} \le L_{y,t}$ in every hour and $C^{unmet} = M \sum_y W_y \sum_t u_{y,t}$,
   using the same $M = 10$ CAD/kWh as the resilience analysis (team decision: one penalty everywhere).
 - Physical totals use $n_y$ (not discounted); money totals use $W_y$.

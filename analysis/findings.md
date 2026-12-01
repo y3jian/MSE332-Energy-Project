@@ -92,24 +92,24 @@ Each run is solved in two steps: first the alternative objective, then the lowes
 - **At ×1.25 or more, building in 2028 no longer pays off,** so the build moves to 2040. This adds 126 GWh of imports and about 7,400 t of emissions.
 - **The 2028 build is only just worth it:** a 25% rise in PV cost, or a 25% drop in import price, delays it by 12 years.
 
-## 7. Stress cases
+## 7. Stress cases (A–F; S1–S3 are the solar scenarios)
 | Case | Status | Z ($M) | ΔZ | Build | Imports (GWh) | Emissions (t) | Unmet |
 |---|---|---|---|---|---|---|---|
-| S1 Low solar (S1 all years) | optimal | 208.06 | +0.3% | same as base | 2,957 | 174,439 | 0 |
-| S2 Growth 4% | **infeasible** | – | – | – | – | – | – |
-| S2 recovery (M = $10/kWh) | optimal | 268.38 + penalty 26.28 | +29% | PV 2028, 17,000 kWh battery in 2040 | 4,026 | 237,526 | 7,475 MWh; 346 h; max 10.3 MW |
-| S3 Discount 3% | optimal | 252.90 | +22% | same as base | 2,947 | 173,890 | 0 |
-| S3 Discount 7% | optimal | 174.05 | −16% | same as base | 2,947 | 173,890 | 0 |
-| S4 No export credit | optimal | 207.37 | 0% | same as base | 2,947 | 173,890 | 0 |
-| S5 Combined financial | optimal | 158.20 | −24% | PV 2040 | 3,073 | 181,325 | 0 |
-| S6 Combined supply | **infeasible** | – | – | – | – | – | – |
-| S6 recovery (M = $10/kWh) | optimal | 393.80 + penalty 24.59 | +90% | PV 2028, 17,000 kWh battery in 2040 | 4,036 | 238,103 | 6,994 MWh; 319 h; max 10.3 MW |
+| A Low solar (S1 all years) | optimal | 208.06 | +0.3% | same as base | 2,957 | 174,439 | 0 |
+| B Growth 4% | **infeasible** | – | – | – | – | – | – |
+| B recovery (M = $10/kWh) | optimal | 268.38 + penalty 26.28 | +29% | PV 2028, 17,000 kWh battery in 2040 | 4,026 | 237,526 | 7,475 MWh; 346 h; max 10.3 MW |
+| C Discount 3% | optimal | 252.90 | +22% | same as base | 2,947 | 173,890 | 0 |
+| C Discount 7% | optimal | 174.05 | −16% | same as base | 2,947 | 173,890 | 0 |
+| D No export credit | optimal | 207.37 | 0% | same as base | 2,947 | 173,890 | 0 |
+| E Combined financial | optimal | 158.20 | −24% | PV 2040 | 3,073 | 181,325 | 0 |
+| F Combined supply | **infeasible** | – | – | – | – | – | – |
+| F recovery (M = $10/kWh) | optimal | 393.80 + penalty 24.59 | +90% | PV 2028, 17,000 kWh battery in 2040 | 4,036 | 238,103 | 6,994 MWh; 319 h; max 10.3 MW |
 
 - **At 4% growth there is no feasible solution** (Gurobi proves this in 0.2 s). The 2049 peak (about 40.8 MW) is more than the import limit (30.4 MW) plus what PV, the battery and load shifting can supply.
 - **In the recovery runs** (same M = $10/kWh as resilience), imports sit at the grid limit for about 2,580 hours, and unmet demand happens in the peak hours of the later years. All three limits are binding: PV at PV^max, battery at B^max and imports at the grid limit.
 - **This is the only case where the model chooses a battery without being forced to** (17,000 kWh, built in 2040). It moves energy into the hours when the grid limit is reached.
 - **Removing the export credit changes nothing,** because the base case never exports.
-- **Low solar barely matters:** S1 is only 12% below S3, and PV supplies a small share of demand.
+- **Low solar barely matters:** solar scenario S1 is only 12% below S3, and PV supplies a small share of demand.
 
 ## 8. Comparison of approaches (solution quality and computational effort)
 | Approach | Z ($M) | vs MILP | Design | Peak (MW) | Binaries | Solve time |
